@@ -1,5 +1,6 @@
 {
-  "playerModel": "assets/models/characters/shifter.glb",
+  "playerModel": "assets/models/cat_witch.glb",
+  "rabbitModel": "assets/models/rabbit_rigged.glb",
   "verdantEnvironment": "assets/models/worlds/verdant/verdant.glb",
   "creatureModels": "assets/models/creatures/",
   "worldTextures": "assets/textures/worlds/verdant/",
