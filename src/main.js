@@ -2,14 +2,15 @@ import * as THREE from "three";
 import {GAME_CONFIG} from "./config.js";
 import {createRenderer} from "./engine/createRenderer.js";
 import {createVerdantWorld} from "./worlds/verdant.js?v=verdant-oak-01";
-import {createCat} from "./entities/createCat.js?v=20261124-catglb";
+import {createCat} from "./entities/createCat.js?v=20261204-catwitch";
+import {createRabbit} from "./entities/createRabbit.js?v=20261204-rabbit";
 import {createControls} from "./game/createControls.js?v=20261123-4";
 import {loadProgress,saveProgress} from "./game/progress.js?v=20261123-4";
 import {createInterface} from "./ui/createInterface.js?v=20261123-4";
 const mount=document.getElementById("game");let started=false;
 const ui=createInterface({start(){started=true;const root=document.documentElement;if(!document.fullscreenElement&&root.requestFullscreen)root.requestFullscreen().catch(()=>{});ui.hideIntro();ui.toast("Welcome home, little Shifter.");},build:buildColony});
 const {scene,camera,renderer,setQualityScale}=createRenderer(mount,GAME_CONFIG);
-const world=createVerdantWorld(THREE,scene),player=createCat(THREE,scene),controls=createControls(renderer.domElement);
+const world=createVerdantWorld(THREE,scene),player=createCat(THREE,scene),rabbit=createRabbit(THREE,scene),controls=createControls(renderer.domElement);
 const prior=loadProgress(GAME_CONFIG.saveKey,world.seeds.length);
 const state={currency:prior.currency,totalFound:prior.totalFound,foundIds:prior.foundIds.slice(),built:prior.built.slice(),goal:GAME_CONFIG.starseedGoal,worldRestored:false};
 let velocityY=0,grounded=true;const clock=new THREE.Clock(),lookAt=new THREE.Vector3();
@@ -41,7 +42,7 @@ function collectSeeds(){
  }}
 }
 function movePlayer(dt,t){
- if(!started){player.animate(t,false,true);return;}
+ if(!started){player.animate(t,false,true,dt);return;}
  if(controls.consumeJump()&&grounded){velocityY=GAME_CONFIG.jumpVelocity;grounded=false;}
  const input=controls.getMove(),yaw=controls.yaw,fx=Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=Math.sin(yaw);
  const mx=rx*input.x+fx*-input.z,mz=rz*input.x+fz*-input.z;
@@ -50,7 +51,7 @@ function movePlayer(dt,t){
  if(player.group.position.y<=0){player.group.position.y=0;velocityY=0;grounded=true;}
  const limit=GAME_CONFIG.islandRadius-1.3,distance=Math.hypot(player.group.position.x,player.group.position.z);
  if(distance>limit){const k=limit/distance;player.group.position.x*=k;player.group.position.z*=k;}
- player.animate(t,input.moving,grounded);
+ player.animate(t,input.moving,grounded,dt);
 }
 function updateCamera(dt){
  const yaw=controls.yaw;lookAt.set(player.group.position.x,player.group.position.y+1.05,player.group.position.z);
@@ -74,7 +75,7 @@ function frame(){
   else if(lastFps>57)quality=Math.min(1,quality+.025);
   setQualityScale(quality);
  }
- world.update(t,state.totalFound>=state.goal);movePlayer(dt,t);collectSeeds();checkGate();updateCamera(dt);renderer.render(scene,camera);
+ world.update(t,state.totalFound>=state.goal);movePlayer(dt,t);rabbit.update(t,dt);collectSeeds();checkGate();updateCamera(dt);renderer.render(scene,camera);
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)clock.getDelta();});
 frame();
