@@ -1,11 +1,12 @@
 CAT COLONY: SHIFTER — ASSET DROP ZONES
 
-You can attach assets in chat or add them to these folders. The game keeps procedural stand-ins until an asset is integrated.
+Character models currently integrated:
+- assets/models/cat_witch.glb — Shifter player character
+- assets/models/rabbit_rigged.glb — in-game rabbit
 
-MODELS
-- assets/models/characters/shifter.glb — player character (preferred: GLB)
+Other model locations:
 - assets/models/worlds/verdant/verdant.glb — Verdant environment pieces
-- assets/models/creatures/ — friendly creatures and colony visitors
+- assets/models/creatures/ — additional friendly creatures and colony visitors
 - Prefer GLB for one-file models. Keep mobile meshes lightweight and include textures in the GLB where possible.
 
 TEXTURES
@@ -14,7 +15,8 @@ TEXTURES
 - PNG or WebP are preferred. Keep large textures near 1024–2048 px unless detail genuinely needs more.
 
 ANIMATION
-- assets/animations/ — animation clips or supporting files. GLB can also carry its own animation clips.
+- GLB character files include their own animation clips when available.
+- assets/animations/ — additional animation clips or supporting files.
 
 AUDIO
 - assets/audio/music/verdant.ogg — original/licensed ambience or music
